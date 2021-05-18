@@ -65,3 +65,148 @@ print_r($elements);
 //)
 ```
 Now you can perform any native PHP methods on the `$elements` object.
+
+### # JsObject::assign()
+The `JsObject::assign()` static method copies all the properties from one or more sources to a target object and return the object. This method does not change any original object.
+
+#### Example
+```php
+$target = new JsObject(['name' => 'Jon Doe','age' => 24]);
+$source = new JsObject([ 'name' => 'Alice', 'age' => 28, 'phone' => 332232]);
+$result = JsObject::assign($target, $source);
+
+print_r($result->get());
+// output: ['name' => 'Alice', 'age' => 28, 'phone' => 332232]
+```
+
+#### Syntax
+```php
+JsObject::assign($target, ...$sources);
+```
+#### Parameters
++ ___`$target`___ The target object where to assign the source properties.
++ ___`$sources`___ The source object(s) — objects containing the properties you want to apply.
+
+#### Return Value
+`JsObject`, with the updated `$target` object.
+
+---
+
+### # JsObject::entries()
+The `entries()` method returns an `array` or more specifically `JsArray` instance of a given Object's string-keyed property-value `[key, value]` pairs. 
+
+#### Example
+```php
+$object = new JsObject([
+	'name' => 'Jon Doe',
+	'age' => 32
+]);
+
+JsObject::entries($object)->forEach(function($item) {
+	list ($key, $value) = $item;
+	echo $key . ' => ' . $value . "\n";
+});
+
+// Output: name => Jon Doe
+//         age => 32
+```
+
+#### Syntax
+```php
+JsObject::entries($object);
+```
+
+#### Parameters
++ ___`$object`___ The object to find the entries. The object would be a sequential or an associative array, a `stdClass` or a `JsObject` instance.
+
+#### Return Value
+`JsArray` — an instance of JsArray which containing the `[key, value]` pairs.
+
+---
+
+### # JsObject::fromEntries()
+The `JsObject::fromEntries()` method transforms a list of key-value pairs into an `JsObject` instance.
+
+#### Example
+```php
+$entries = [['foo', 'bar'], ['baz', 'alice']];
+$object = JsObject::fromEntries($entries);
+print_r($object->get());
+
+/**
+Output:
+stdClass Object (
+   [foo] => bar
+   [baz] => alice
+)
+*/
+```
+
+#### Syntax
+```php
+JsObject::fromEntries($entries);
+```
+
+#### Parameters
++ ___`$entries`___ The key-value paired entries array. This could be a plain array or an instance of `JsArray`.
+
+#### Return Value
+`JsObject` - An object generated from the entries.
+
+---
+
+### # JsObject::keys()
+The `JsObject::keys()` method returns a `JsArray` instance of a given object's own property names.
+
+#### Example
+```php
+$object = new JsObject([
+	'name' => 'Jon Doe',
+	'age' => 32,
+	'phone' => 33432
+]);
+
+$keys = JsObject::keys($object);
+
+print_r($keys); // Output: ['name', 'age', 'phone']
+```
+
+#### Syntax
+```php
+JsObject::keys($object);
+```
+
+#### Parameters
++ ___`$object`___ The object which keys we need to extract. The `$object` would be an associative or sequential array, a `stdClass` or a JsObject instance.
+
+#### Return Value
+`JsArray` instance with the keys of the object.
+
+---
+
+### # JsObject::values()
+The `JsObject::values()` method returns a `JsArray` instance of a given object's values.
+
+#### Example
+```php
+$object = new JsObject([
+	'name' => 'Jon Doe',
+	'age' => 32,
+	'phone' => 33432
+]);
+
+$keys = JsObject::values($object);
+
+print_r($keys); // Output: ['Jon Doe', 32, 33432]
+```
+
+#### Syntax
+```php
+JsObject::values($object);
+```
+
+#### Parameters
++ ___`$object`___ The object which values we need to extract. The `$object` would be an associative or sequential array, a `stdClass` or a JsObject instance.
+
+#### Return Value
+`JsArray` instance with the values of the object.
